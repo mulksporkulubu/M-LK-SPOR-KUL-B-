@@ -1252,6 +1252,395 @@
       line-height: 1.7;
     }
 
+    /* ================= BİZDEN HABERLER ================= */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .news-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .news-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary);
+      opacity: 0.85;
+      transition: opacity 0.25s ease;
+    }
+    .news-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(17, 17, 20, 0.08);
+    }
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .news-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .news-date {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .news-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      margin: 0 0 12px;
+    }
+    .news-excerpt {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.7;
+      margin: 0 0 20px;
+    }
+    .news-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-subtle);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .news-location {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .news-read-link {
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.2s ease;
+    }
+    .news-card:hover .news-read-link {
+      transform: translateX(3px);
+    }
+    .news-upcoming-card {
+      background: var(--paper);
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      color: var(--muted);
+    }
+    .news-upcoming-card strong {
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .news-upcoming-card p {
+      font-size: 13px;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* Sayfa İçi Haber Okuma Sekmesi (Panel / Modal) */
+    .news-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99990;
+      background: rgba(10, 12, 18, 0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .news-overlay.open {
+      display: flex;
+    }
+    .news-sheet {
+      background: var(--white);
+      color: var(--ink);
+      width: min(860px, 100%);
+      max-height: 88vh;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--line);
+    }
+    .news-sheet-topbar {
+      background: var(--ink);
+      color: white;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .news-sheet-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .news-tab-btn {
+      background: rgba(255,255,255,0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .news-tab-btn:hover {
+      background: rgba(255,255,255,0.16);
+      color: white;
+    }
+    .news-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+    .news-close-btn {
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .news-close-btn:hover {
+      background: var(--primary);
+    }
+    .news-sheet-body {
+      padding: 32px;
+      overflow-y: auto;
+      line-height: 1.8;
+    }
+    .news-detail-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.25;
+      margin: 14px 0 20px;
+    }
+    .news-detail-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      border: 1px solid var(--line);
+    }
+    .news-card-cover-wrap {
+      position: relative;
+      width: calc(100% + 52px);
+      margin: -26px -26px 18px -26px;
+      height: 210px;
+      overflow: hidden;
+      background: #111114;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+    .news-card-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .news-card:hover .news-card-cover {
+      transform: scale(1.04);
+    }
+    .news-photo-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(17, 17, 20, 0.82);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .news-gallery {
+      margin-bottom: 22px;
+    }
+    .news-gallery-stage {
+      position: relative;
+      background: #0f1117;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .news-gallery-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #0f1117;
+    }
+    .news-gal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(17, 17, 20, 0.72);
+      color: #fff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease;
+    }
+    .news-gal-nav:hover {
+      background: var(--primary);
+    }
+    .news-gal-prev { left: 12px; }
+    .news-gal-next { right: 12px; }
+    .news-gal-counter {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(17, 17, 20, 0.78);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .news-gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .news-gal-thumb {
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 60px;
+      cursor: pointer;
+      background: #0f1117;
+      opacity: 0.65;
+      transition: all 0.2s ease;
+    }
+    .news-gal-thumb:hover { opacity: 0.9; }
+    .news-gal-thumb.active {
+      border-color: var(--primary);
+      opacity: 1;
+    }
+    .news-gal-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .news-detail-content p {
+      font-size: 15.5px;
+      color: #334155;
+      line-height: 1.85;
+      margin: 0 0 16px;
+    }
+    .news-detail-footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .news-archive-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .news-archive-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: var(--paper);
+    }
+    .news-archive-item:hover {
+      border-color: var(--primary);
+      background: var(--white);
+    }
+    .news-archive-item h4 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 16.5px;
+      font-weight: 800;
+      margin: 6px 0;
+      color: var(--ink);
+    }
+    .news-archive-item p {
+      font-size: 13px;
+      color: #475569;
+      margin: 0;
+    }
+    @media(max-width: 640px) {
+      .news-sheet-body { padding: 22px 18px; }
+      .news-sheet-topbar { padding: 14px 16px; }
+    }
+
     /* ================= İLETİŞİM & HARİTA/BİLGİ ================= */
     .contact-clean-grid {
       display: grid;
@@ -1485,6 +1874,7 @@
         <a href="#okullar-aileler">Okullar & Aileler</a>
         <a href="#uluslararasi">Uluslararası</a>
         <a href="#sss">SSS</a>
+        <a href="#bizden-haberler">Bizden Haberler</a>
         <a href="kayit.html">İletişim &amp; Kayıt</a>
       </nav>
       <a class="nav-cta" href="kayit.html">Ön Kayıt Ol <span>↗</span></a>
@@ -1930,7 +2320,27 @@
         </div>
       </section>
 
-      <!-- ================= 10. ÖN KAYIT & İLETİŞİM YÖNLENDİRME BÖLÜMÜ ================= -->
+      <!-- ================= 10. BİZDEN HABERLER ================= -->
+      <section class="section" id="bizden-haberler">
+        <div class="wrap">
+          <div class="sec-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;max-width:100%;">
+            <div style="max-width:680px;">
+              <div class="sec-eyebrow">Duyurular &amp; Gelişmeler</div>
+              <h2 class="sec-title">Bizden Haberler</h2>
+              <p class="sec-lead">Kulübümüzden güncel gelişmeler, iş birlikleri, etkinlikler ve uluslararası adımlarımız.</p>
+            </div>
+            <button type="button" class="btn-secondary" onclick="openNewsReader(null, 'archive')" style="font-size:13px;padding:10px 18px;cursor:pointer;">
+              📰 Tüm Haberleri Gör <span>↗</span>
+            </button>
+          </div>
+
+          <div class="news-grid" id="bizdenHaberlerGrid">
+            <!-- Haberler BIZDEN_HABERLER listesinden otomatik yüklenir -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 11. ÖN KAYIT & İLETİŞİM YÖNLENDİRME BÖLÜMÜ ================= -->
       <section class="reg-section" id="iletisim">
         <div class="wrap" style="max-width:960px;text-align:center;">
           <div class="eyebrow-pill" style="background:rgba(200,16,46,0.3);border-color:var(--primary);color:#ff8a99;margin:0 auto 14px;">
@@ -1949,8 +2359,6 @@
             </a>
           </div>
           <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px;color:#94a3b8;">
-            <span>📱 +90 545 410 40 40</span>
-            <span>·</span>
             <span>✉️ info@mulksporkulubu.com</span>
             <span>·</span>
             <span>🏛️ Sicil No: 06-01-05948 · Ankara</span>
@@ -1985,6 +2393,7 @@
                 <li><a href="#kulubumuz">Turna Logomuz</a></li>
                 <li><a href="#kulubumuz">Başkanın Mesajı</a></li>
                 <li><a href="#kulubumuz">Misyon & Vizyon</a></li>
+                <li><a href="#bizden-haberler">Bizden Haberler</a></li>
               </ul>
             </div>
             <div class="f-col">
@@ -2663,6 +3072,259 @@
       </div>
     </div>
   </div>
+
+  <!-- ================= BİZDEN HABERLER — SAYFA İÇİ HABER SEKMESİ ================= -->
+  <div id="newsReaderOverlay" class="news-overlay" role="dialog" aria-modal="true" aria-labelledby="newsReaderTitle" onclick="if(event.target === this) closeNewsReader()">
+    <div class="news-sheet">
+      <div class="news-sheet-topbar">
+        <div class="news-sheet-tabs" role="tablist">
+          <button type="button" id="newsTabDetail" class="news-tab-btn active" role="tab" onclick="switchNewsTab('detail')">
+            📄 Haber Detayı
+          </button>
+          <button type="button" id="newsTabArchive" class="news-tab-btn" role="tab" onclick="switchNewsTab('archive')">
+            📰 Tüm Haberler (<span id="newsTotalCount">1</span>)
+          </button>
+        </div>
+        <button type="button" class="news-close-btn" onclick="closeNewsReader()" aria-label="Haber penceresini kapat">✕</button>
+      </div>
+      <div class="news-sheet-body" id="newsSheetBody">
+        <!-- İçerik dinamik olarak doldurulur -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ================= BİZDEN HABERLER VERİ LİSTESİ =================
+    // Yeni bir haber eklemek için aşağıdaki listenin EN BAŞINA aynı formatta yeni bir nesne eklemeniz yeterlidir.
+    window.BIZDEN_HABERLER = [
+      {
+        id: 'turkiye-kosova-dostluk-koprusu',
+        category: 'Uluslararası İş Birliği',
+        date: '5 Kasım 2026',
+        location: 'Prizren, Kosova',
+        title: 'Sporla Kurulan Dostluk Köprüsü: Türkiye–Kosova 🇹🇷🇽🇰',
+        excerpt: 'MÜLK Spor Kulübü ile Kosova Geleneksel Okçuluk Kulübü (Klubi Shigjetaria Tradicionale) arasında 5 Kasım 2026 tarihinde Prizren’de iş birliği mutabakatı imzalandı.',
+        content: [
+          'MÜLK Spor Kulübü ile Kosova Geleneksel Okçuluk Kulübü (Klubi Shigjetaria Tradicionale) arasında 5 Kasım 2026 tarihinde Prizren’de iş birliği mutabakatı imzalandı.',
+          'Kulüp başkanları Mehmet Ülker ve Nevron Skenderi tarafından imzalanan mutabakatın, ulusal ve uluslararası düzeyde güçlü ve sürdürülebilir iş birliklerine köprü olmasını temenni ediyoruz.'
+        ],
+        images: [
+          'haberler/kosova-1.jpg',
+          'haberler/kosova-2.jpg',
+          'haberler/kosova-3.jpg',
+          'haberler/kosova-4.jpg',
+          'haberler/kosova-5.jpg'
+        ]
+      }
+    ];
+
+    (function initBizdenHaberler() {
+      const grid = document.getElementById('bizdenHaberlerGrid');
+      const overlay = document.getElementById('newsReaderOverlay');
+      const bodyEl = document.getElementById('newsSheetBody');
+      const tabDetail = document.getElementById('newsTabDetail');
+      const tabArchive = document.getElementById('newsTabArchive');
+      const totalCountEl = document.getElementById('newsTotalCount');
+
+      if (!grid || !overlay || !bodyEl) return;
+
+      let activeNewsId = window.BIZDEN_HABERLER[0] ? window.BIZDEN_HABERLER[0].id : null;
+      let activeTab = 'detail';
+      let activePhotoIdx = 0;
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getNewsPhotos(item) {
+        if (!item) return [];
+        if (Array.isArray(item.images) && item.images.length) return item.images;
+        if (item.image) return [item.image];
+        return [];
+      }
+
+      function renderCards() {
+        const list = window.BIZDEN_HABERLER || [];
+        if (totalCountEl) totalCountEl.textContent = list.length;
+
+        const cardsHtml = list.map((item) => {
+          const photos = getNewsPhotos(item);
+          const coverHtml = photos.length ? `
+            <div class="news-card-cover-wrap">
+              <img src="${escapeHtml(photos[0])}" alt="${escapeHtml(item.title)}" class="news-card-cover" loading="lazy">
+              ${photos.length > 1 ? `<span class="news-photo-badge">📷 ${photos.length} Fotoğraf</span>` : ''}
+            </div>
+          ` : '';
+          return `
+          <article class="news-card" role="button" tabindex="0" onclick="openNewsReader('${escapeHtml(item.id)}', 'detail')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openNewsReader('${escapeHtml(item.id)}', 'detail');}">
+            <div>
+              ${coverHtml}
+              <div class="news-meta">
+                <span class="news-cat">${escapeHtml(item.category)}</span>
+                <span class="news-date">📅 ${escapeHtml(item.date)}</span>
+              </div>
+              <h3 class="news-title">${escapeHtml(item.title)}</h3>
+              <p class="news-excerpt">${escapeHtml(item.excerpt)}</p>
+            </div>
+            <div class="news-card-foot">
+              <span class="news-location">📍 ${escapeHtml(item.location || 'Ankara')}</span>
+              <span class="news-read-link">Haberi Oku →</span>
+            </div>
+          </article>
+        `;
+        }).join('');
+
+        const upcomingHint = list.length < 3 ? `
+          <div class="news-upcoming-card">
+            <span class="news-cat" style="margin-bottom:12px;background:#f1f5f9;color:#475569;border-color:#e2e8f0;">Yeni Gelişmeler</span>
+            <strong>Yeni Haberler &amp; Duyurular Yakında</strong>
+            <p>Kulübümüzün turnuva, kamp, okul iş birliği ve uluslararası etkinlik haberleri eklendikçe bu alanda sıralanacaktır.</p>
+          </div>
+        ` : '';
+
+        grid.innerHTML = cardsHtml + upcomingHint;
+      }
+
+      window.setNewsGalleryPhoto = function(idx) {
+        const list = window.BIZDEN_HABERLER || [];
+        const item = list.find((n) => n.id === activeNewsId) || list[0];
+        const photos = getNewsPhotos(item);
+        if (!photos.length) return;
+        activePhotoIdx = ((idx % photos.length) + photos.length) % photos.length;
+        const mainImg = document.getElementById('newsGalMainImg');
+        const counter = document.getElementById('newsGalCounter');
+        if (mainImg) mainImg.src = photos[activePhotoIdx];
+        if (counter) counter.textContent = (activePhotoIdx + 1) + ' / ' + photos.length;
+        document.querySelectorAll('.news-gal-thumb').forEach((btn, i) => {
+          btn.classList.toggle('active', i === activePhotoIdx);
+        });
+      };
+
+      function renderSheet() {
+        const list = window.BIZDEN_HABERLER || [];
+        if (tabDetail) tabDetail.classList.toggle('active', activeTab === 'detail');
+        if (tabArchive) tabArchive.classList.toggle('active', activeTab === 'archive');
+
+        if (activeTab === 'archive') {
+          bodyEl.innerHTML = `
+            <div style="margin-bottom:18px;">
+              <div class="sec-eyebrow" style="margin-bottom:6px;">BİZDEN HABERLER ARŞİVİ</div>
+              <h3 id="newsReaderTitle" style="font-family:'Manrope',sans-serif;font-size:22px;font-weight:800;margin:0;color:var(--ink);">Tüm Kulüp Haberleri</h3>
+            </div>
+            <div class="news-archive-list">
+              ${list.map((item) => `
+                <div class="news-archive-item" onclick="openNewsReader('${escapeHtml(item.id)}', 'detail')">
+                  <div class="news-meta" style="margin-bottom:6px;">
+                    <span class="news-cat">${escapeHtml(item.category)}</span>
+                    <span class="news-date">📅 ${escapeHtml(item.date)}${item.location ? ' · 📍 ' + escapeHtml(item.location) : ''}</span>
+                  </div>
+                  <h4>${escapeHtml(item.title)}</h4>
+                  <p>${escapeHtml(item.excerpt)}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          return;
+        }
+
+        const idx = list.findIndex((n) => n.id === activeNewsId);
+        const item = idx >= 0 ? list[idx] : list[0];
+        if (!item) {
+          bodyEl.innerHTML = '<p>Henüz yayınlanmış bir haber bulunmamaktadır.</p>';
+          return;
+        }
+        activeNewsId = item.id;
+        activePhotoIdx = 0;
+
+        const prevItem = idx > 0 ? list[idx - 1] : null;
+        const nextItem = idx < list.length - 1 ? list[idx + 1] : null;
+        const paragraphs = Array.isArray(item.content) ? item.content : [item.content];
+        const photos = getNewsPhotos(item);
+
+        const galleryHtml = photos.length > 1 ? `
+          <div class="news-gallery">
+            <div class="news-gallery-stage">
+              <img id="newsGalMainImg" src="${escapeHtml(photos[0])}" alt="${escapeHtml(item.title)}">
+              <button type="button" class="news-gal-nav news-gal-prev" onclick="stepNewsGalleryPhoto(-1)" aria-label="Önceki fotoğraf">‹</button>
+              <button type="button" class="news-gal-nav news-gal-next" onclick="stepNewsGalleryPhoto(1)" aria-label="Sonraki fotoğraf">›</button>
+              <span id="newsGalCounter" class="news-gal-counter">1 / ${photos.length}</span>
+            </div>
+            <div class="news-gallery-thumbs">
+              ${photos.map((src, i) => `
+                <button type="button" class="news-gal-thumb ${i === 0 ? 'active' : ''}" onclick="setNewsGalleryPhoto(${i})" aria-label="Fotoğraf ${i + 1}">
+                  <img src="${escapeHtml(src)}" alt="${escapeHtml(item.title)} - ${i + 1}">
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : (photos.length === 1 ? `<img src="${escapeHtml(photos[0])}" alt="${escapeHtml(item.title)}" class="news-detail-img">` : '');
+
+        bodyEl.innerHTML = `
+          <div class="news-meta">
+            <span class="news-cat">${escapeHtml(item.category)}</span>
+            <span class="news-date">📅 ${escapeHtml(item.date)}${item.location ? ' · 📍 ' + escapeHtml(item.location) : ''}</span>
+          </div>
+          <h3 id="newsReaderTitle" class="news-detail-title">${escapeHtml(item.title)}</h3>
+          ${galleryHtml}
+          <div class="news-detail-content">
+            ${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+          </div>
+          <div class="news-detail-footer">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${prevItem ? `<button type="button" class="btn-secondary" style="font-size:12.5px;padding:8px 14px;cursor:pointer;" onclick="openNewsReader('${escapeHtml(prevItem.id)}', 'detail')">← Önceki Haber</button>` : ''}
+              ${nextItem ? `<button type="button" class="btn-secondary" style="font-size:12.5px;padding:8px 14px;cursor:pointer;" onclick="openNewsReader('${escapeHtml(nextItem.id)}', 'detail')">Sonraki Haber →</button>` : ''}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" style="font-size:12.5px;padding:8px 14px;cursor:pointer;" onclick="switchNewsTab('archive')">Tüm Haberler</button>
+              <button type="button" class="btn-primary" style="font-size:12.5px;padding:8px 18px;cursor:pointer;" onclick="closeNewsReader()">Kapat</button>
+            </div>
+          </div>
+        `;
+      }
+
+      window.stepNewsGalleryPhoto = function(delta) {
+        window.setNewsGalleryPhoto(activePhotoIdx + delta);
+      };
+
+      window.openNewsReader = function(newsId, mode) {
+        if (newsId) activeNewsId = newsId;
+        activeTab = mode === 'archive' ? 'archive' : 'detail';
+        renderSheet();
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      };
+
+      window.switchNewsTab = function(mode) {
+        activeTab = mode === 'archive' ? 'archive' : 'detail';
+        renderSheet();
+      };
+
+      window.closeNewsReader = function() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) {
+          closeNewsReader();
+        }
+      });
+
+      renderCards();
+
+      // Doğrudan #haber-<id> bağlantısıyla gelindiyse ilgili haberi aç
+      if (window.location.hash && window.location.hash.startsWith('#haber-')) {
+        const targetId = window.location.hash.replace('#haber-', '');
+        if ((window.BIZDEN_HABERLER || []).some((n) => n.id === targetId)) {
+          openNewsReader(targetId, 'detail');
+        }
+      }
+    })();
+  </script>
 
 </body>
 </html>
