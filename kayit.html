@@ -622,11 +622,9 @@
           </button>
         </form>
 
-        <div class="alt-pill" id="altRegistrationBox">
-          Formu doldurmak yerine WhatsApp'tan hızlı kayıt için:
-          <a href="https://wa.me/905454104040?text=Merhaba%20M%C3%9CLK%20Spor%20Kul%C3%BCb%C3%BC%2C%20%C3%BCcretsiz%20deneme%20dersi%20i%C3%A7in%20%C3%B6n%20kay%C4%B1t%20yapt%C4%B1rmak%20istiyorum." target="_blank" id="altWaQuickLink">💬 WhatsApp ile Ön Kayıt Oluştur ↗</a>
+        <div class="alt-pill" id="altRegistrationBox" style="display:none;">
           <span id="googleFormsAltWrap" style="display:none;">
-            · <a href="#" target="_blank" id="googleFormsAltLink">Google Forms Sayfası ↗</a>
+            <a href="#" target="_blank" id="googleFormsAltLink">Google Forms Sayfası ↗</a>
           </span>
         </div>
       </div>
@@ -640,9 +638,6 @@
         </p>
 
         <div class="success-actions">
-          <a href="#" id="waSendBtn" target="_blank" class="btn-action btn-whatsapp">
-            <span>💬</span> WhatsApp ile Kulübe Bildir ↗
-          </a>
           <button type="button" class="btn-action btn-csv" onclick="downloadCurrentSubmissionCSV()">
             <span>📥</span> Kayıt Bilgilerini CSV Olarak İndir
           </button>
@@ -664,14 +659,6 @@
       </p>
 
       <div class="contact-grid">
-        <div class="contact-item">
-          <div class="contact-icon">📱</div>
-          <div class="contact-meta">
-            <strong>Telefon &amp; WhatsApp Hattı</strong>
-            <a href="tel:+905454104040">+90 545 410 40 40</a>
-          </div>
-        </div>
-
         <div class="contact-item">
           <div class="contact-icon">✉️</div>
           <div class="contact-meta">
@@ -718,9 +705,9 @@
           Hızlı soru sormak veya okul iş birliği görüşmesi başlatmak için:
         </span>
         <div class="contact-quick-actions">
-          <a href="https://wa.me/905454104040?text=Merhaba%20M%C3%9CLK%20Spor%20Kul%C3%BCb%C3%BC%2C%20kul%C3%BCp%20faaliyetleri%20ve%20kay%C4%B1t%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn-action btn-whatsapp">
-            <span>💬</span> WhatsApp ile Yaz ↗
-          </a>
+          <button type="button" disabled aria-disabled="true" title="WhatsApp hattımız yakında aktif olacaktır" class="btn-action" style="background:rgba(37,211,102,0.18);color:rgba(255,255,255,0.65);border:1px solid rgba(37,211,102,0.3);cursor:not-allowed;opacity:0.75;">
+            <span>💬</span> WhatsApp ile Yaz (Yakında)
+          </button>
           <a href="mailto:info@mulksporkulubu.com?subject=M%C3%9CLK%20SK%20-%20Bilgi%20ve%20%C4%B0leti%C5%9Fim%20Talebi" class="btn-action btn-csv">
             <span>✉️</span> E-posta Gönder
           </a>
@@ -734,7 +721,7 @@
     <!-- Footer -->
     <div class="form-footer">
       MÜLK Spor Kulübü Derneği · T.C. Gençlik ve Spor Bakanlığı Tescilli (Sicil No: 06-01-05948)<br>
-      📞 +90 545 410 40 40 · ✉️ info@mulksporkulubu.com · www.mulksporkulubu.com
+      ✉️ info@mulksporkulubu.com · www.mulksporkulubu.com
     </div>
 
   </div>
@@ -833,13 +820,6 @@
       } catch (cloudErr) {
         console.warn('Cloud sync info:', cloudErr);
       }
-
-      // 2. WhatsApp Mesaj Linki Hazırla
-      const waMsg = encodeURIComponent(
-        `Merhaba MÜLK Spor Kulübü,\n\nBen ${parentName}. Sporcumuz ${athleteName} (${ageStr}, ${branch}) için web kayıt formunuzu doldurdum.\n\nİlk ücretsiz deneme antrenmanı günü ve saati hakkında bilgi alabilir miyim?\n\nİletişim: ${phone}`
-      );
-      const waUrl = `https://wa.me/905454104040?text=${waMsg}`;
-      document.getElementById('waSendBtn').href = waUrl;
 
       // 3. Başarı Ekranını Göster
       document.getElementById('formContent').style.display = 'none';
